@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VehicleRent — Book a Vehicle</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+      Vehicle<span>Rent</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="my-rentals.html">My Rentals</a></li>
+      <li><a href="payment.html">Payment</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#" class="nav-logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <a href="vehicle-details.html">Toyota Camry 2023</a>
+      <span class="sep">›</span>
+      <span class="current">Book Now</span>
+    </nav>
+
+    <div class="page-header">
+      <h1>Book a Vehicle</h1>
+      <p>Fill in your rental details to confirm your booking</p>
+    </div>
+
+    <div class="payment-layout">
+
+      <!-- Booking Form -->
+      <div class="form-section wide">
+        <h2 class="form-title"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Booking Details</h2>
+
+        <!-- Vehicle Info (readonly) -->
+        <div class="form-group">
+          <label for="vehicleName">Vehicle</label>
+          <input type="text" id="vehicleName" value="Toyota Camry 2023" readonly />
+        </div>
+        <div class="form-group">
+          <label for="vehicleId">Vehicle ID</label>
+          <input type="text" id="vehicleId" value="#VH-1042" readonly />
+        </div>
+
+        <hr class="divider" />
+        <p style="font-size:0.83rem;font-weight:600;color:var(--primary);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em;">Rental Period</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="startDate">Start Date *</label>
+            <input type="date" id="startDate" required />
+            <span class="form-hint">Pickup date for the vehicle</span>
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date *</label>
+            <input type="date" id="endDate" required />
+            <span class="form-hint">Return date for the vehicle</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pickupLocation">Pickup Location *</label>
+            <select id="pickupLocation" required>
+              <option value="">Select location...</option>
+              <option>Main Office — Connaught Place</option>
+              <option>Branch — Lajpat Nagar</option>
+              <option>Branch — Saket</option>
+              <option>Airport Pickup</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dropLocation">Drop Location *</label>
+            <select id="dropLocation" required>
+              <option value="">Select location...</option>
+              <option>Main Office — Connaught Place</option>
+              <option>Branch — Lajpat Nagar</option>
+              <option>Branch — Saket</option>
+              <option>Airport Drop</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <p style="font-size:0.83rem;font-weight:600;color:var(--primary);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em;">Customer Details</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" value="Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone Number *</label>
+            <input type="tel" id="custPhone" value="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custEmail">Email Address *</label>
+          <input type="email" id="custEmail" value="rahul.sharma@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="licenseNo">Driving License Number *</label>
+          <input type="text" id="licenseNo" placeholder="e.g. DL0120190001234" required />
+          <span class="form-hint">Valid driving license required for all rentals</span>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Special Requests</label>
+          <textarea id="notes" placeholder="Any special requests or notes for this booking..."></textarea>
+        </div>
+
+        <div class="alert alert-info">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          Your booking will be confirmed once the admin approves the request. You'll receive a notification.
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="payment.html" class="btn btn-primary btn-lg">Confirm Booking →</a>
+          <a href="vehicle-details.html" class="btn btn-outline">← Back</a>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div>
+        <div class="bill-card mb-3">
+          <div class="bill-header">
+            <h2><i class="fa-solid fa-car-side" aria-hidden="true"></i> Booking Summary</h2>
+            <p>Estimated cost for your trip</p>
+          </div>
+          <div class="bill-body">
+            <div class="bill-row">
+              <span class="label">Vehicle</span>
+              <span class="value">Toyota Camry 2023</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Type</span>
+              <span class="value">Sedan · Automatic</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Rate Per Day</span>
+              <span class="value">₹1,800</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Number of Days</span>
+              <span class="value">— days</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Security Deposit</span>
+              <span class="value">₹5,000</span>
+            </div>
+          </div>
+          <div class="bill-total">
+            <span class="label">Est. Total</span>
+            <span class="value">₹—</span>
+          </div>
+        </div>
+
+        <!-- Terms Card -->
+        <div class="card">
+          <div class="card-body">
+            <p style="font-size:0.82rem;font-weight:600;color:var(--primary);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.04em;"><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Rental Terms</p>
+            <ul style="font-size:0.83rem;color:var(--text-muted);line-height:1.9;padding-left:1rem;list-style:disc;">
+              <li>Valid driving license mandatory</li>
+              <li>Fuel is not included in the price</li>
+              <li>Security deposit refunded on return</li>
+              <li>Any damages will be charged extra</li>
+              <li>24-hour roadside assistance included</li>
+              <li>Free cancellation up to 24h before</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><i class="fa-solid fa-car-side" aria-hidden="true"></i> VehicleRent</div>
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">Contact</a><a href="#">Terms</a><a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

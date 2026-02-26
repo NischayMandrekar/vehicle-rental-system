@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VehicleRent — Payment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+      Vehicle<span>Rent</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="my-rentals.html">My Rentals</a></li>
+      <li><a href="payment.html" class="active">Payment</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#" class="nav-logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper">
+
+    <nav class="breadcrumb">
+      <a href="my-rentals.html">My Rentals</a>
+      <span class="sep">›</span>
+      <span class="current">Payment — BK-0041</span>
+    </nav>
+
+    <div class="page-header">
+      <h1>Payment</h1>
+      <p>Review your rental bill and complete payment</p>
+    </div>
+
+    <div class="payment-layout">
+
+      <!-- Left: Payment Method Form -->
+      <div>
+        <div class="form-section wide mb-3">
+          <h2 class="form-title"><i class="fa-regular fa-credit-card" aria-hidden="true"></i> Select Payment Method</h2>
+
+          <div class="payment-methods">
+            <label class="payment-method-option">
+              <input type="radio" name="payment" checked />
+              <span class="payment-method-icon"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span>
+              <div>
+                <div class="payment-method-label">Credit / Debit Card</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Visa, Mastercard, Rupay</div>
+              </div>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="payment" />
+              <span class="payment-method-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+              <div>
+                <div class="payment-method-label">UPI Payment</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">GPay, PhonePe, Paytm</div>
+              </div>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="payment" />
+              <span class="payment-method-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+              <div>
+                <div class="payment-method-label">Net Banking</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">All major banks supported</div>
+              </div>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="payment" />
+              <span class="payment-method-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span>
+              <div>
+                <div class="payment-method-label">Pay at Pickup (Cash)</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Pay when you collect the vehicle</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Card Details Form -->
+        <div class="form-section wide">
+          <h2 class="form-title" style="font-size:0.95rem;">Card Details</h2>
+
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="Name on card" value="Rahul Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" placeholder="MM / YY" maxlength="7" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" placeholder="•••" maxlength="3" />
+            </div>
+          </div>
+
+          <div class="alert alert-info mt-2">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Your payment is secured with 256-bit SSL encryption.
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block mt-2">
+            <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+            Pay ₹14,000 Now
+          </button>
+          <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">
+            By proceeding, you agree to our <a href="#">Terms &amp; Conditions</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Bill Summary -->
+      <div>
+        <div class="bill-card mb-3">
+          <div class="bill-header">
+            <h2><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Bill Summary</h2>
+            <p>Booking ID: BK-0041</p>
+          </div>
+          <div class="bill-body">
+            <div class="bill-row">
+              <span class="label">Vehicle</span>
+              <span class="value">Toyota Camry 2023</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Start Date</span>
+              <span class="value">Jan 10, 2024</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">End Date</span>
+              <span class="value">Jan 15, 2024</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Number of Days</span>
+              <span class="value">5 days</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Rate Per Day</span>
+              <span class="value">₹1,800</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Rental Subtotal</span>
+              <span class="value">₹9,000</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Security Deposit</span>
+              <span class="value">₹5,000</span>
+            </div>
+            <div class="bill-row">
+              <span class="label">Service Tax (GST 18%)</span>
+              <span class="value">₹0</span>
+            </div>
+          </div>
+          <div class="bill-total">
+            <span class="label">Total Payable</span>
+            <span class="value">₹14,000</span>
+          </div>
+        </div>
+
+        <!-- Booking Info Card -->
+        <div class="card">
+          <div class="card-body">
+            <p style="font-size:0.82rem;font-weight:600;color:var(--primary);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.04em;"><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Booking Info</p>
+            <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.9;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+                <span>Customer</span><strong style="color:var(--text);">Rahul Sharma</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+                <span>Pickup</span><strong style="color:var(--text);">Connaught Place</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+                <span>Status</span><span class="badge badge-active">Active</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span>Payment</span><span class="badge badge-unpaid">Unpaid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><i class="fa-solid fa-car-side" aria-hidden="true"></i> VehicleRent</div>
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">Contact</a><a href="#">Terms</a><a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

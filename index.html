@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VehicleRent — Vehicle Catalog</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+      Vehicle<span>Rent</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="my-rentals.html">My Rentals</a></li>
+      <li><a href="payment.html">Payment</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#" class="nav-logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Rent Your Perfect <span>Ride Today</span></h1>
+      <p>Choose from our wide selection of cars and bikes. Flexible rental periods, competitive prices, and hassle-free booking.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-white">Browse Vehicles</a>
+        <a href="my-rentals.html" class="btn btn-white-outline">My Rentals</a>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog">
+      <div class="page-header">
+        <h1>Vehicle Catalog</h1>
+        <p>Browse and book from our available fleet</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active">All Vehicles</button>
+        <button class="filter-btn">Cars</button>
+        <button class="filter-btn">Bikes</button>
+        <button class="filter-btn">SUV</button>
+        <button class="filter-btn">Available Only</button>
+      </div>
+
+      <!-- Vehicle Cards Grid -->
+      <div class="vehicles-grid">
+
+        <!-- Card 1 — Toyota Camry -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80&auto=format&fit=crop" alt="Toyota Camry 2023" loading="lazy" />
+            <span class="type-badge">Car</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Toyota Camry 2023</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Auto</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹1,800 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — Honda CR-V -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80&auto=format&fit=crop" alt="Honda CR-V 2022" loading="lazy" />
+            <span class="type-badge">SUV</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Honda CR-V 2022</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Diesel</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 7 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Auto</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹2,400 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 — Royal Enfield Bullet -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.hindustantimes.com/auto/img/2023/10/01/1600x900/2023_Royal_Enfield_Bullet_350_1693620256587_1696156137610.png" alt="Royal Enfield Bullet 350" loading="lazy" />
+            <span class="type-badge" style="background:#1d4ed8;">Bike</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Royal Enfield Bullet 350</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 2 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Manual</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹900 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 — Hyundai Creta (Rented) -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80&auto=format&fit=crop" alt="Hyundai Creta 2023" loading="lazy" style="filter:grayscale(30%);" />
+            <span class="type-badge">Car</span>
+            <span class="avail-badge" style="background:#fee2e2;color:#991b1b;">Rented</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Hyundai Creta 2023</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Auto</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹2,100 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-outline btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 — Toyota Innova -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80&auto=format&fit=crop" alt="Toyota Innova Crysta" loading="lazy" />
+            <span class="type-badge">Van</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Toyota Innova Crysta</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Diesel</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 8 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Manual</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹3,200 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 — KTM Duke -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80&auto=format&fit=crop" alt="KTM Duke 390" loading="lazy" />
+            <span class="type-badge" style="background:#1d4ed8;">Bike</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">KTM Duke 390</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 2 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Manual</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹1,200 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 — Maruti Swift -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80&auto=format&fit=crop" alt="Maruti Swift 2023" loading="lazy" />
+            <span class="type-badge">Car</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">Maruti Swift 2023</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Manual</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹1,200 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 — BMW 5 Series -->
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80&auto=format&fit=crop" alt="BMW 5 Series 2022" loading="lazy" />
+            <span class="type-badge" style="background:#7c3aed;">Luxury</span>
+            <span class="avail-badge">Available</span>
+          </div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-card-title">BMW 5 Series 2022</div>
+            <div class="vehicle-card-meta">
+              <span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span>
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span>
+              <span><i class="fa-solid fa-gear" aria-hidden="true"></i> Auto</span>
+            </div>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-price">₹6,500 <span>/ day</span></div>
+              <a href="vehicle-details.html" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end vehicles-grid -->
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><i class="fa-solid fa-car-side" aria-hidden="true"></i> VehicleRent</div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

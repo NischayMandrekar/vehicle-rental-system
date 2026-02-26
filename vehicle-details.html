@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VehicleRent — Vehicle Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Thumbnail strip */
+    .thumb-strip {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .thumb-strip .thumb {
+      flex: 1;
+      height: 76px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .thumb-strip .thumb:first-child {
+      border-color: var(--accent);
+    }
+    .thumb-strip .thumb:hover {
+      border-color: var(--accent);
+    }
+    .thumb-strip .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+      Vehicle<span>Rent</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="my-rentals.html">My Rentals</a></li>
+      <li><a href="payment.html">Payment</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#" class="nav-logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <a href="index.html">Catalog</a>
+      <span class="sep">›</span>
+      <span class="current">Toyota Camry 2023</span>
+    </nav>
+
+    <!-- Vehicle Detail Layout -->
+    <div class="vehicle-detail-layout">
+
+      <!-- Left: Images -->
+      <div>
+        <!-- Main large image -->
+        <div class="vehicle-detail-img">
+          <span class="img-tag">Car · Sedan</span>
+          <img
+            src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85&auto=format&fit=crop"
+            alt="Toyota Camry 2023 — main view"
+          />
+        </div>
+
+        <!-- Thumbnail strip -->
+        <div class="thumb-strip">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=300&q=75&auto=format&fit=crop" alt="Front view" />
+          </div>
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&q=75&auto=format&fit=crop" alt="Side view" />
+          </div>
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=300&q=75&auto=format&fit=crop" alt="Interior" />
+          </div>
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=300&q=75&auto=format&fit=crop" alt="Rear view" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+          <span class="badge badge-available">Available</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);">VehicleID: #VH-1042</span>
+        </div>
+
+        <h1 class="mb-1">Toyota Camry 2023</h1>
+        <div class="vehicle-detail-price">₹1,800 <span>/ day</span></div>
+
+        <div class="alert alert-success mb-3">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          This vehicle is currently available for booking.
+        </div>
+
+        <p class="vehicle-description">
+          The Toyota Camry 2023 is a premium mid-size sedan offering exceptional comfort, reliability, and advanced technology. Perfect for city drives as well as long highway trips. Features include adaptive cruise control, lane departure warning, and a spacious interior with premium upholstery.
+        </p>
+
+        <!-- Specs Grid -->
+        <div class="vehicle-specs">
+          <div class="spec-item">
+            <div class="spec-label">Vehicle Type</div>
+            <div class="spec-value">Sedan</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Fuel Type</div>
+            <div class="spec-value">Petrol</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Transmission</div>
+            <div class="spec-value">Automatic</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Seating</div>
+            <div class="spec-value">5 Persons</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Engine</div>
+            <div class="spec-value">2.5L 4-Cylinder</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Year</div>
+            <div class="spec-value">2023</div>
+          </div>
+        </div>
+
+        <!-- Features Tags -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ Air Conditioning</span>
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ Bluetooth</span>
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ GPS Navigation</span>
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ Backup Camera</span>
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ USB Charging</span>
+          <span style="background:#eff6ff;color:var(--accent);font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:20px;">✓ ABS Brakes</span>
+        </div>
+
+        <!-- Pricing Info -->
+        <div class="card mb-3">
+          <div class="card-body" style="padding:1rem 1.2rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.5rem;">
+              <span class="text-muted">Daily Rate</span><strong>₹1,800</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.5rem;">
+              <span class="text-muted">Weekly Rate (discount)</span><strong>₹10,500</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span class="text-muted">Security Deposit</span><strong>₹5,000</strong>
+            </div>
+          </div>
+        </div>
+
+        <a href="booking.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          Book Now
+        </a>
+      </div>
+
+    </div><!-- end vehicle-detail-layout -->
+
+    <!-- Similar Vehicles -->
+    <div class="page-header mt-4">
+      <h2 class="section-title">Similar Vehicles</h2>
+    </div>
+    <div class="vehicles-grid">
+      <div class="vehicle-card">
+        <div class="vehicle-card-img">
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=600&q=80&auto=format&fit=crop" alt="Honda Accord 2022" loading="lazy" />
+          <span class="type-badge">Car</span>
+          <span class="avail-badge">Available</span>
+        </div>
+        <div class="vehicle-card-body">
+          <div class="vehicle-card-title">Honda Accord 2022</div>
+          <div class="vehicle-card-meta"><span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span><span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span></div>
+          <div class="vehicle-card-footer">
+            <div class="vehicle-price">₹1,650 <span>/ day</span></div>
+            <a href="vehicle-details.html" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="vehicle-card">
+        <div class="vehicle-card-img">
+          <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80&auto=format&fit=crop" alt="Hyundai Elantra 2023" loading="lazy" />
+          <span class="type-badge">Car</span>
+          <span class="avail-badge">Available</span>
+        </div>
+        <div class="vehicle-card-body">
+          <div class="vehicle-card-title">Hyundai Elantra 2023</div>
+          <div class="vehicle-card-meta"><span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span><span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span></div>
+          <div class="vehicle-card-footer">
+            <div class="vehicle-price">₹1,400 <span>/ day</span></div>
+            <a href="vehicle-details.html" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="vehicle-card">
+        <div class="vehicle-card-img">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80&auto=format&fit=crop" alt="BMW 3 Series 2022" loading="lazy" />
+          <span class="type-badge" style="background:#7c3aed;">Luxury</span>
+          <span class="avail-badge">Available</span>
+        </div>
+        <div class="vehicle-card-body">
+          <div class="vehicle-card-title">BMW 3 Series 2022</div>
+          <div class="vehicle-card-meta"><span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Petrol</span><span><i class="fa-solid fa-users" aria-hidden="true"></i> 5 Seats</span></div>
+          <div class="vehicle-card-footer">
+            <div class="vehicle-price">₹4,800 <span>/ day</span></div>
+            <a href="vehicle-details.html" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><i class="fa-solid fa-car-side" aria-hidden="true"></i> VehicleRent</div>
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">Contact</a><a href="#">Terms</a><a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
