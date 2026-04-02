@@ -62,7 +62,7 @@
       <span class="sep">›</span>
       <a href="index.html">Catalog</a>
       <span class="sep">›</span>
-      <span class="current">Toyota Camry 2023</span>
+      <span id="breadcrumb-current" class="current">Toyota Camry 2023</span>
     </nav>
 
     <!-- Vehicle Detail Layout -->
@@ -74,8 +74,9 @@
         <div class="vehicle-detail-img">
           <span class="img-tag">Car · Sedan</span>
           <img
+            id="main-vehicle-image"
             src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85&auto=format&fit=crop"
-            alt="Toyota Camry 2023 — main view"
+            alt="Vehicle — main view"
           />
         </div>
 
@@ -103,15 +104,15 @@
           <span style="font-size:0.82rem;color:var(--text-muted);">VehicleID: #VH-1042</span>
         </div>
 
-        <h1 class="mb-1">Toyota Camry 2023</h1>
-        <div class="vehicle-detail-price">₹1,800 <span>/ day</span></div>
+        <h1 id="vehicle-name" class="mb-1">Toyota Camry 2023</h1>
+        <div id="vehicle-price" class="vehicle-detail-price">₹1,800 <span>/ day</span></div>
 
         <div class="alert alert-success mb-3">
           <i class="fa-solid fa-check" aria-hidden="true"></i>
           This vehicle is currently available for booking.
         </div>
 
-        <p class="vehicle-description">
+        <p id="vehicle-description" class="vehicle-description">
           The Toyota Camry 2023 is a premium mid-size sedan offering exceptional comfort, reliability, and advanced technology. Perfect for city drives as well as long highway trips. Features include adaptive cruise control, lane departure warning, and a spacious interior with premium upholstery.
         </p>
 
@@ -119,19 +120,19 @@
         <div class="vehicle-specs">
           <div class="spec-item">
             <div class="spec-label">Vehicle Type</div>
-            <div class="spec-value">Sedan</div>
+            <div id="spec-type" class="spec-value">Sedan</div>
           </div>
           <div class="spec-item">
             <div class="spec-label">Fuel Type</div>
-            <div class="spec-value">Petrol</div>
+            <div id="spec-fuel" class="spec-value">Petrol</div>
           </div>
           <div class="spec-item">
             <div class="spec-label">Transmission</div>
-            <div class="spec-value">Automatic</div>
+            <div id="spec-trans" class="spec-value">Automatic</div>
           </div>
           <div class="spec-item">
             <div class="spec-label">Seating</div>
-            <div class="spec-value">5 Persons</div>
+            <div id="spec-seats" class="spec-value">5 Persons</div>
           </div>
           <div class="spec-item">
             <div class="spec-label">Engine</div>
@@ -139,7 +140,7 @@
           </div>
           <div class="spec-item">
             <div class="spec-label">Year</div>
-            <div class="spec-value">2023</div>
+            <div id="spec-year" class="spec-value">2023</div>
           </div>
         </div>
 
@@ -241,5 +242,6 @@
     <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
