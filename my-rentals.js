@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (badge?.classList.contains("badge-returned")) statusText = "returned";
     else statusText = badge ? badge.textContent.trim().toLowerCase() : "unknown";
     const hasPayButton = !!Array.from(row.querySelectorAll(".actions-cell .btn, .actions-cell a")).find((element) =>
-      element.textContent.trim().toLowerCase() === "pay"
+      element.textContent.trim().toLowerCase() === "pay" || element.textContent.trim().toLowerCase() === "complete payment"
     );
     row.dataset.status = statusText;
     row.dataset.paymentDone = hasPayButton ? "false" : "true";
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setStatValue("Active", active, statCards);
     setStatValue("Pending", pending, statCards);
     setStatValue("Returned", returned, statCards);
-    setStatValue("Cancelled", cancelled, statCards);
+    setStatValue("Booking Cancelled", cancelled, statCards);
 
     filterButtons.forEach((button) => {
       const key = button.dataset.filter;
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (key === "active") button.textContent = `Active (${active})`;
       if (key === "pending") button.textContent = `Pending (${pending})`;
       if (key === "returned") button.textContent = `Returned (${returned})`;
-      if (key === "cancelled") button.textContent = `Cancelled (${cancelled})`;
+      if (key === "cancelled") button.textContent = `Booking Cancelled (${cancelled})`;
     });
   }
 
@@ -77,20 +77,33 @@ document.addEventListener("DOMContentLoaded", () => {
     actionsCell.innerHTML = "";
 
     if (status === "active" && !paymentDone) {
-      const paymentButton = document.createElement("button");
-      paymentButton.className = "btn btn-primary btn-sm";
-      paymentButton.textContent = "Complete Payment";
-      paymentButton.addEventListener("click", () => {
-        paymentButton.classList.add("btn-loading");
-        paymentButton.textContent = "Processing...";
-        setTimeout(() => {
-          row.dataset.paymentDone = "true";
+      const paymentLink = document.createElement("a");
+      paymentLink.href = "payment.html";
+      paymentLink.className = "btn btn-primary btn-sm";
+      paymentLink.textContent = "Complete Payment";
+      paymentLink.style.display = "block";
+      paymentLink.style.marginBottom = "4px";
+      actionsCell.appendChild(paymentLink);
+
+      const cancelButton = document.createElement("button");
+      cancelButton.className = "btn btn-outline btn-sm";
+      cancelButton.style.color = "#ef4444";
+      cancelButton.style.borderColor = "#ef4444";
+      cancelButton.style.width = "100%";
+      cancelButton.textContent = "Cancel Booking";
+      cancelButton.addEventListener("click", () => {
+        const vehicleName = row.querySelector(".td-vehicle")?.textContent?.trim() || "this vehicle";
+        if (confirm(`Are you sure you want to cancel the booking for ${vehicleName}?`)) {
+          const statusCell = row.querySelector("td:nth-child(8)");
+          if (statusCell) statusCell.innerHTML = '<span class="badge badge-cancelled">Booking Cancelled</span>';
+          row.dataset.status = "cancelled";
           row.classList.add("row-updated");
           setTimeout(() => row.classList.remove("row-updated"), 900);
           renderAction(row);
-        }, 900);
+          updateStatsAndFilters();
+        }
       });
-      actionsCell.appendChild(paymentButton);
+      actionsCell.appendChild(cancelButton);
       return;
     }
 

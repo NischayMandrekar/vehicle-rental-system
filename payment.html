@@ -48,26 +48,10 @@
           <div class="payment-methods">
             <label class="payment-method-option">
               <input type="radio" name="payment" checked />
-              <span class="payment-method-icon"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span>
-              <div>
-                <div class="payment-method-label">Credit / Debit Card</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);">Visa, Mastercard, Rupay</div>
-              </div>
-            </label>
-            <label class="payment-method-option">
-              <input type="radio" name="payment" />
               <span class="payment-method-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
               <div>
                 <div class="payment-method-label">UPI Payment</div>
                 <div style="font-size:0.78rem;color:var(--text-muted);">GPay, PhonePe, Paytm</div>
-              </div>
-            </label>
-            <label class="payment-method-option">
-              <input type="radio" name="payment" />
-              <span class="payment-method-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
-              <div>
-                <div class="payment-method-label">Net Banking</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);">All major banks supported</div>
               </div>
             </label>
             <label class="payment-method-option">
@@ -81,27 +65,13 @@
           </div>
         </div>
 
-        <!-- Card Details Form -->
+        <!-- Payment Details Form -->
         <div class="form-section wide">
-          <h2 class="form-title" style="font-size:0.95rem;">Card Details</h2>
+          <h2 class="form-title" style="font-size:0.95rem;">UPI Details</h2>
 
           <div class="form-group">
-            <label>Cardholder Name</label>
-            <input type="text" placeholder="Name on card" value="Rahul Sharma" />
-          </div>
-          <div class="form-group">
-            <label>Card Number</label>
-            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" />
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Expiry Date</label>
-              <input type="text" placeholder="MM / YY" maxlength="7" />
-            </div>
-            <div class="form-group">
-              <label>CVV</label>
-              <input type="password" placeholder="•••" maxlength="3" />
-            </div>
+            <label>UPI ID</label>
+            <input type="text" placeholder="username@bank" value="rahulsharma@okicici" />
           </div>
 
           <div class="alert alert-info mt-2">
@@ -110,9 +80,15 @@
           </div>
 
           <button class="btn btn-primary btn-lg btn-block mt-2">
-            <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
             Pay ₹14,000 Now
           </button>
+
+          <button onclick="if(confirm('Are you sure you want to cancel this booking?')) window.location.href='my-rentals.html';" class="btn btn-outline btn-lg btn-block mt-2" style="color: #ef4444; border-color: #ef4444;">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            Cancel Booking
+          </button>
+
           <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">
             By proceeding, you agree to our <a href="#">Terms &amp; Conditions</a>
           </p>
