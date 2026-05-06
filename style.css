@@ -146,9 +146,7 @@ ul {
   color: #fca5a5;
 }
 
-/* ============================================================
-   PAGE WRAPPER & LAYOUT
-   ============================================================ */
+/*PAGE WRAPPER & LAYOUT */
 .page-wrapper {
   flex: 1;
   max-width: 1200px;
@@ -172,9 +170,7 @@ ul {
   font-size: 0.95rem;
 }
 
-/* ============================================================
-   HERO SECTION (Home)
-   ============================================================ */
+/* HERO SECTION (Home)*/
 .hero {
   background: linear-gradient(
     135deg,
@@ -236,9 +232,7 @@ ul {
   flex-wrap: wrap;
 }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
+/*BUTTONS*/
 .btn {
   display: inline-flex;
   align-items: center;
@@ -352,9 +346,7 @@ ul {
   justify-content: center;
 }
 
-/* ============================================================
-   VEHICLE CATALOG CARDS
-   ============================================================ */
+/*VEHICLE CATALOG CARDS*/
 .section-title {
   font-size: 1.3rem;
   color: var(--primary);
@@ -420,6 +412,17 @@ ul {
 .vehicle-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
+}
+
+.vehicle-card.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.vehicle-card.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .vehicle-card-img {
@@ -513,9 +516,7 @@ ul {
   color: var(--text-muted);
 }
 
-/* ============================================================
-   CARD / PANEL COMPONENT
-   ============================================================ */
+/*CARD / PANEL COMPONENT*/
 .card {
   background: var(--bg-white);
   border-radius: var(--radius);
@@ -542,9 +543,7 @@ ul {
   padding: 1.5rem;
 }
 
-/* ============================================================
-   STAT / SUMMARY CARDS (Admin Dashboard)
-   ============================================================ */
+/* STAT / SUMMARY CARDS (Admin Dashboard) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -618,9 +617,7 @@ ul {
   font-family: "Sora", sans-serif;
 }
 
-/* ============================================================
-   TABLES
-   ============================================================ */
+/* TABLES*/
 .table-wrapper {
   overflow-x: auto;
   border-radius: var(--radius);
@@ -730,9 +727,7 @@ tbody td {
   flex-wrap: wrap;
 }
 
-/* ============================================================
-   FORMS
-   ============================================================ */
+/*FORMS*/
 .form-section {
   background: var(--bg-white);
   border-radius: var(--radius);
@@ -838,9 +833,7 @@ textarea {
   margin-top: 0.2rem;
 }
 
-/* ============================================================
-   VEHICLE DETAILS PAGE
-   ============================================================ */
+/*VEHICLE DETAILS PAGE*/
 .vehicle-detail-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -936,9 +929,7 @@ textarea {
   margin-bottom: 1.5rem;
 }
 
-/* ============================================================
-   PAYMENT SUMMARY
-   ============================================================ */
+/* PAYMENT SUMMARY */
 .payment-layout {
   display: grid;
   grid-template-columns: 1fr 380px;
@@ -1376,5 +1367,146 @@ footer {
 @media (max-width: 480px) {
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.vehicle-card.is-hidden {
+  display: none;
+}
+
+.vehicle-card.filter-out {
+  opacity: 0;
+  transform: scale(0.92) translateY(14px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.vehicle-card.filter-in {
+  animation: popIn 0.34s ease;
+}
+
+.vehicle-card.detail-opening {
+  animation: zoomCard 0.55s ease forwards;
+}
+
+.catalog-focus {
+  animation: sectionPulse 1.1s ease;
+}
+
+.page-transition {
+  animation: pageFade 0.55s ease;
+}
+
+.btn-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.btn-loading {
+  opacity: 0.8;
+  position: relative;
+}
+
+.btn-loading::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 0.5rem;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+}
+
+.form-success {
+  color: #166534;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+table tbody tr.rental-hidden {
+  display: none;
+}
+
+table tbody tr.row-updated {
+  animation: rowFlash 0.9s ease;
+}
+
+.auth-page .page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.auth-form {
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sectionPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.16);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes zoomCard {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0.25;
+  }
+}
+
+@keyframes pageFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rowFlash {
+  0% {
+    background: #dbeafe;
+  }
+  100% {
+    background: transparent;
   }
 }

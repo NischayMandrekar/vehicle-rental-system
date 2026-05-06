@@ -21,7 +21,8 @@
       <li><a href="payment.html">Payment</a></li>
       <li><a href="history.html">History</a></li>
       <li><a href="profile.html">Profile</a></li>
-      <li><a href="#" class="nav-logout">Logout</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html" class="nav-logout">Sign Up</a></li>
     </ul>
   </nav>
 
@@ -46,11 +47,11 @@
 
       <!-- Filter Buttons -->
       <div class="filter-bar">
-        <button class="filter-btn active">All Vehicles</button>
-        <button class="filter-btn">Cars</button>
-        <button class="filter-btn">Bikes</button>
-        <button class="filter-btn">SUV</button>
-        <button class="filter-btn">Available Only</button>
+        <button class="filter-btn active" data-filter="all">All Vehicles</button>
+        <button class="filter-btn" data-filter="car">Cars</button>
+        <button class="filter-btn" data-filter="bike">Bikes</button>
+        <button class="filter-btn" data-filter="suv">SUV</button>
+        <button class="filter-btn" data-filter="available">Available Only</button>
       </div>
 
       <!-- Vehicle Cards Grid -->
@@ -242,6 +243,9 @@
     </div>
     <div class="footer-copy">© 2024 VehicleRent. All rights reserved.</div>
   </footer>
+
+  <script src="access-control.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
